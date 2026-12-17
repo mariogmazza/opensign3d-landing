@@ -14,7 +14,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.47 var(--font);l
 img,video{display:block;max-width:100%;height:auto}
 a{color:var(--link);text-decoration:none}
 a:hover{text-decoration:underline}
-h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.03em;line-height:1.07}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.03em;line-height:1.07;text-wrap:balance}
 p{margin:0}
 button,input{font:inherit;letter-spacing:inherit}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:12px}
