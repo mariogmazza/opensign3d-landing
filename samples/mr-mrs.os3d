@@ -1,0 +1,29 @@
+{
+  "format": "opensign3d",
+  "version": 1,
+  "target": "laser",
+  "wall": 2.4,
+  "baseT": 3,
+  "faceT": 2,
+  "tolerance": 0.3,
+  "ledIntensity": 0.7,
+  "targetWidth": null,
+  "ledColor": "#ffdfad",
+  "sheet": {
+    "w": 600,
+    "h": 400,
+    "gap": 6
+  },
+  "letterEdits": [],
+  "text": "Mr & Mrs",
+  "font": "lib:GreatVibes-Regular.ttf",
+  "height": 120,
+  "depth": 6,
+  "spacing": 2,
+  "colors": {
+    "shell": "#8a6d2f",
+    "base": "#8a6d2f",
+    "face": "#d7b66d"
+  },
+  "lighting": "none"
+}
