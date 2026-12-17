@@ -1,9 +1,0 @@
-<!doctype html><meta charset="utf-8"><title>Width check</title>
-<style>body{font:14px sans-serif;display:flex;gap:16px;align-items:flex-start;margin:8px}iframe{border:1px solid #999;height:860px}pre{margin:0 0 4px}</style>
-<div><pre id="r340"></pre><iframe id="f340" src="../index.html" width="340"></iframe></div>
-<div><pre id="r390"></pre><iframe id="f390" src="../index.html" width="390"></iframe></div>
-<script>
-function check(w){const f=document.getElementById('f'+w);const d=f.contentDocument;const b=d.querySelector('.bottom-bar');
-document.getElementById('r'+w).textContent=w+'px: scrollWidth '+d.documentElement.scrollWidth+', overflow '+(d.documentElement.scrollWidth>w-2)+', bar '+getComputedStyle(b).display+', pad '+getComputedStyle(d.body).paddingBottom;}
-setTimeout(()=>{check(340);check(390)},2500);
-</script>
