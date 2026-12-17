@@ -90,3 +90,28 @@ if(!reduceMotion()&&'IntersectionObserver' in window){
   }),{rootMargin:'0px 0px -8% 0px',threshold:.08});
   reveals.forEach(el=>io.observe(el));
 }else reveals.forEach(el=>el.classList.add('is-visible'));
+
+// Light and dark. With no saved choice the page follows the system setting. The switch saves the
+// opposite of what is showing; picking the same look as the system clears the saved choice.
+const root=document.documentElement;
+const systemDark=matchMedia('(prefers-color-scheme: dark)');
+const themeBtn=document.querySelector('#theme-toggle');
+const isDark=()=>{const t=root.getAttribute('data-theme');return t?t==='dark':systemDark.matches;};
+function paintTheme(){
+  const dark=isDark();
+  root.classList.toggle('is-dark',dark);
+  document.querySelectorAll('meta[name="theme-color"]').forEach(m=>{m.content=dark?'#101012':'#fbfbfd';});
+  if(themeBtn)themeBtn.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');
+}
+if(themeBtn){
+  themeBtn.hidden=false;
+  themeBtn.addEventListener('click',()=>{
+    const next=isDark()?'light':'dark';
+    const followsSystem=(next==='dark')===systemDark.matches;
+    try{followsSystem?localStorage.removeItem('os3d-theme'):localStorage.setItem('os3d-theme',next);}catch(e){}
+    if(followsSystem)root.removeAttribute('data-theme');else root.setAttribute('data-theme',next);
+    paintTheme();
+  });
+}
+if(systemDark.addEventListener)systemDark.addEventListener('change',paintTheme);
+paintTheme();

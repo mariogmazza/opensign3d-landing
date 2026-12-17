@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>OpenSign3D | Make the sign you imagined</title>
   <meta name="description" content="Type a few words and see them as a 3D sign, a light-up sign or laser-cut letters. Download the file and make it.">
-  <meta name="theme-color" content="#fbfbfd">
+  <meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101012" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
   <link rel="canonical" href="https://mariogmazza.github.io/opensign3d-landing/">
   <link rel="icon" href="media/mark.svg" type="image/svg+xml">
 
@@ -28,7 +30,8 @@
 
   <link rel="preload" as="image" href="samples/mia-bedroom.webp" type="image/webp">
   <link rel="stylesheet" href="style.css">
-  <script>document.documentElement.classList.add('js')</script>
+  <!-- Theme before first paint: a saved choice from the header switch wins, otherwise the system setting. -->
+  <script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('os3d-theme')}catch(e){}if(t==='dark'||t==='light')d.setAttribute('data-theme',t);d.classList.add('js')})()</script>
   <script src="site.js" defer></script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
@@ -50,6 +53,8 @@
   <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5.5v13M16 5.5v13"/></symbol>
   <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10Z"/></symbol>
 </svg>
 
 <a class="skip" href="#main">Skip to content</a>
@@ -62,6 +67,7 @@
       <a href="#film" class="nav-film">Film</a>
       <a href="#faq" class="nav-faq">FAQ</a>
     </nav>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" hidden><svg class="i icon-moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="i icon-sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
     <a class="cta cta-small header-cta" href="https://mariogmazza.github.io/opensign3d/">Start designing</a>
   </div>
 </header>
