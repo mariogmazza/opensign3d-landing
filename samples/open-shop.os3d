@@ -1,0 +1,28 @@
+{
+  "format": "opensign3d",
+  "version": 1,
+  "target": "printer",
+  "wall": 2.4,
+  "baseT": 3,
+  "faceT": 2,
+  "tolerance": 0.3,
+  "ledIntensity": 0.7,
+  "targetWidth": null,
+  "ledColor": "#ffdfad",
+  "sheet": {
+    "w": 600,
+    "h": 400,
+    "gap": 6
+  },
+  "letterEdits": [],
+  "text": "OPEN",
+  "font": "lib:Anton-Regular.ttf",
+  "height": 120,
+  "depth": 45,
+  "spacing": 5,
+  "colors": {
+    "shell": "#242b36",
+    "base": "#242b36",
+    "face": "#fff0ce"
+  }
+}

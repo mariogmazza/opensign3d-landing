@@ -2,93 +2,288 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Design signs for 3D printing or laser cutting. See a quick OpenSign3D walkthrough and start with editable sample projects.">
-  <meta name="theme-color" content="#111319">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>OpenSign3D | Make the sign you imagined</title>
+  <meta name="description" content="Type a few words and see them as a 3D sign, a light-up sign or laser-cut letters. Download the file and make it.">
+  <meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101012" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://mariogmazza.github.io/opensign3d-landing/">
   <link rel="icon" href="media/mark.svg" type="image/svg+xml">
+
+  <!-- Sharing. media/share-card.jpg is a designed card made from the sample illustrations, not a photo.
+       When a real photo of a finished sign exists, replace it at 1200 x 630. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpenSign3D">
+  <meta property="og:url" content="https://mariogmazza.github.io/opensign3d-landing/">
+  <meta property="og:title" content="OpenSign3D: Make the sign you imagined">
+  <meta property="og:description" content="Type a few words. Get a 3D sign, a light-up sign or laser-cut letters.">
+  <meta property="og:image" content="https://mariogmazza.github.io/opensign3d-landing/media/share-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sample sign illustrations: Mr and Mrs, OPEN and Mia">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OpenSign3D: Make the sign you imagined">
+  <meta name="twitter:description" content="Type a few words. Get a 3D sign, a light-up sign or laser-cut letters.">
+  <meta name="twitter:image" content="https://mariogmazza.github.io/opensign3d-landing/media/share-card.jpg">
+  <meta name="twitter:image:alt" content="Sample sign illustrations: Mr and Mrs, OPEN and Mia">
+
+  <link rel="preload" as="image" href="samples/mia-bedroom.webp" type="image/webp">
   <link rel="stylesheet" href="style.css">
+  <!-- Theme before first paint: a saved choice from the header switch wins, otherwise the system setting. -->
+  <script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('os3d-theme')}catch(e){}if(t==='dark'||t==='light')d.setAttribute('data-theme',t);d.classList.add('js')})()</script>
   <script src="site.js" defer></script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+    {"@type":"Question","name":"Do I need my own printer?","acceptedAnswer":{"@type":"Answer","text":"No. Send your file to a local 3D print shop, laser service or makerspace and they can make it for you."}},
+    {"@type":"Question","name":"How big can a sign be?","acceptedAnswer":{"@type":"Answer","text":"Letters from about 2 cm to 1 metre tall. Bigger signs are split into pieces that fit your machine."}},
+    {"@type":"Question","name":"How do the light-up letters work?","acceptedAnswer":{"@type":"Answer","text":"Hollow letters, a see-through front and an LED strip inside, with a small hole left for the wire."}}
+  ]}
+  </script>
 </head>
 <body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="brand-mark" viewBox="0 0 36 38"><path id="mark-s" d="M15.93 1Q22.23 1 26.29 3.55Q30.35 6.11 30.45 11.12L30.45 11.12L30.45 11.70L20.56 11.70L20.56 11.51Q20.56 10.07 19.51 9.12Q18.46 8.16 16.31 8.16L16.31 8.16Q14.21 8.16 13.09 8.78Q11.96 9.40 11.96 10.31L11.96 10.31Q11.96 11.60 13.49 12.22Q15.02 12.84 18.41 13.51L18.41 13.51Q22.38 14.32 24.93 15.21Q27.48 16.09 29.39 18.10Q31.30 20.10 31.35 23.54L31.35 23.54Q31.35 29.37 27.41 32.18Q23.47 35 16.88 35L16.88 35Q9.20 35 4.92 32.42Q0.65 29.84 0.65 23.30L0.65 23.30L10.63 23.30Q10.63 25.78 11.92 26.62Q13.21 27.46 15.93 27.46L15.93 27.46Q17.93 27.46 19.25 27.03Q20.56 26.60 20.56 25.26L20.56 25.26Q20.56 24.06 19.10 23.47Q17.65 22.87 14.35 22.20L14.35 22.20Q10.34 21.34 7.71 20.41Q5.09 19.48 3.13 17.33Q1.17 15.18 1.17 11.51L1.17 11.51Q1.17 6.11 5.35 3.55Q9.53 1 15.93 1L15.93 1Z" transform="translate(3.4 2.8)" opacity=".3"/><use href="#mark-s" transform="translate(-1.1 -.9)"/><use href="#mark-s" transform="translate(-2.2 -1.8)"/><path d="M15.93 1Q22.23 1 26.29 3.55Q30.35 6.11 30.45 11.12L30.45 11.12L30.45 11.70L20.56 11.70L20.56 11.51Q20.56 10.07 19.51 9.12Q18.46 8.16 16.31 8.16L16.31 8.16Q14.21 8.16 13.09 8.78Q11.96 9.40 11.96 10.31L11.96 10.31Q11.96 11.60 13.49 12.22Q15.02 12.84 18.41 13.51L18.41 13.51Q22.38 14.32 24.93 15.21Q27.48 16.09 29.39 18.10Q31.30 20.10 31.35 23.54L31.35 23.54Q31.35 29.37 27.41 32.18Q23.47 35 16.88 35L16.88 35Q9.20 35 4.92 32.42Q0.65 29.84 0.65 23.30L0.65 23.30L10.63 23.30Q10.63 25.78 11.92 26.62Q13.21 27.46 15.93 27.46L15.93 27.46Q17.93 27.46 19.25 27.03Q20.56 26.60 20.56 25.26L20.56 25.26Q20.56 24.06 19.10 23.47Q17.65 22.87 14.35 22.20L14.35 22.20Q10.34 21.34 7.71 20.41Q5.09 19.48 3.13 17.33Q1.17 15.18 1.17 11.51L1.17 11.51Q1.17 6.11 5.35 3.55Q9.53 1 15.93 1L15.93 1Z"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M3.5 8h17M10 8v3h4V8M12 11v2M7.5 17h9"/></symbol>
+  <symbol id="i-light" viewBox="0 0 24 24"><path d="M9.5 18h5M10.5 21h3"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3Z"/></symbol>
+  <symbol id="i-laser" viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="5.5" rx="1.5"/><path d="M12 8.5v6M9.5 17l2.5-2.5 2.5 2.5M3.5 20.5h17"/></symbol>
+  <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l1.5-2.2h7L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.4"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8.5 5.5v13l10-6.5z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5.5v13M16 5.5v13"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10Z"/></symbol>
+</svg>
+
 <a class="skip" href="#main">Skip to content</a>
-<header class="top wrap" id="top">
-  <a class="brand" href="#top"><img src="media/mark.svg" width="38" height="38" alt=""><span>OpenSign<span class="brand-accent">3D</span><small>SIGN DESIGN STUDIO</small></span></a>
-  <nav aria-label="Main navigation"><a href="#watch">How it works</a><a href="#samples">Sample signs</a></nav>
-  <a class="button button-small" href="https://mariogmazza.github.io/opensign3d/">Open editor</a>
-</header>
-<main id="main">
-  <section class="hero wrap" aria-labelledby="hero-title">
-    <div class="hero-copy">
-      <p class="kicker">BROWSER-BASED SIGN DESIGN</p>
-      <h1 id="hero-title">Make the sign<br>you imagined<span>.</span></h1>
-      <p class="lead">Turn a few words into dimensional lettering, a glowing storefront sign, or a clean laser-cut design.</p>
-      <div class="hero-actions"><a class="button" href="https://mariogmazza.github.io/opensign3d/">Start designing</a><a class="button secondary" href="#watch"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M6 3.5v13l10-6.5z"/></svg> Watch the quick demo</a></div>
-      <p class="quiet">No account required. Opens in your browser.</p>
-    </div>
-    <figure class="hero-visual">
-      <img src="media/after-dark-concept.svg" width="760" height="600" alt="Concept illustration of warm illuminated AFTER DARK channel letters on a dark wall">
-      <figcaption><strong>AFTER DARK</strong><span>LED SIGN CONCEPT</span></figcaption>
-    </figure>
-  </section>
-  <div class="traits">
-    <div class="wrap traits-inner" aria-label="Supported workflows">
-      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 10 9-5m-9 5L3 7m9 5v10"/></svg> 3D printing</span>
-      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h18M7 15l5-9 5 9M12 2v2M3 6l3 2m15-2-3 2"/></svg> LED channel letters</span>
-      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5H7zM12 9v6m0 0-4 4m4-4 4 4M3 20h18"/></svg> Laser &amp; CNC outlines</span>
-    </div>
+
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="OpenSign3D, back to top"><svg class="brand-mark" aria-hidden="true"><use href="#brand-mark"/></svg><span class="brand-name">OpenSign3D</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#samples">Samples</a>
+      <a href="#film" class="nav-film">Film</a>
+      <a href="#faq" class="nav-faq">FAQ</a>
+    </nav>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" hidden><svg class="i icon-moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="i icon-sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
+    <a class="cta cta-small header-cta" href="https://mariogmazza.github.io/opensign3d/">Start designing</a>
   </div>
-  <section class="walkthrough wrap" id="watch" aria-labelledby="watch-title">
-    <p class="kicker">THE QUICK WALKTHROUGH</p>
-    <h2 id="watch-title">From words to a file you can make.</h2>
-    <p class="intro">Watch the real editor turn a name into a sign in 28 seconds. Jump straight to the step you need.</p>
-    <div class="demo-layout">
-      <div class="video-frame">
-        <video id="demo" controls playsinline preload="metadata" poster="media/walkthrough.webp" aria-label="OpenSign3D quick-start video">
-          <source src="media/walkthrough.mp4" type="video/mp4">
-          <track kind="captions" label="English" srclang="en" src="media/walkthrough.vtt">
-          Your browser cannot play the embedded video.
-        </video>
-        <p class="phone-demo-note">Use fullscreen to see the editor controls up close.</p>
-        <p class="video-fallback" id="video-fallback" hidden>The embedded player could not load. Try <a id="video-open" href="media/walkthrough.mp4">opening the video directly</a>.</p>
+</header>
+
+<main id="main">
+  <!-- 1. Hero: soft moving colour behind frosted glass, and the samples on a slow crossfade. -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="aurora" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-b"></span><span class="orb orb-c"></span><span class="orb orb-d"></span></div>
+    <div class="wrap hero-copy">
+      <h1 id="hero-title">Make the sign<br class="hero-break"> you imagined.</h1>
+      <p class="lead">Type a few words. Get a 3D sign, a light-up sign or laser-cut letters.</p>
+      <div class="hero-actions">
+        <a class="cta cta-large" href="https://mariogmazza.github.io/opensign3d/">Start designing</a>
+        <a class="cta cta-glass cta-large" href="#film"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>Watch the film</a>
       </div>
-      <div class="demo-steps" role="group" aria-label="Video chapters">
-        <button class="chapter" type="button" data-chapter="0" data-time="0"><span class="n">01</span><span><strong>Start with words</strong><small>Choose a sign and type the text.</small></span></button>
-        <button class="chapter" type="button" data-chapter="1" data-time="8"><span class="n">02</span><span><strong>Pick the look</strong><small>Set the style and see it take shape.</small></span></button>
-        <button class="chapter" type="button" data-chapter="2" data-time="14"><span class="n">03</span><span><strong>Set the size</strong><small>Check dimensions before you export.</small></span></button>
-        <button class="chapter" type="button" data-chapter="3" data-time="20"><span class="n">04</span><span><strong>Export your sign</strong><small>Download a standard 3MF for your slicer.</small></span></button>
+      <!-- PROOF STRIP SLOT: one line of real proof goes here, under the buttons: a real count of signs made,
+           or one short real quote with the person's name. Left empty on purpose: none may be invented. -->
+    </div>
+
+    <div class="wrap">
+      <div class="stage glass" id="stage" role="region" aria-roledescription="carousel" aria-label="Sample signs">
+        <div class="slides">
+          <figure class="slide is-active" data-level="Simple"><img src="samples/mia-bedroom.webp" width="1200" height="900" fetchpriority="high" alt="Illustration: the name Mia in pink script 3D letters"><figcaption><span class="dot-level simple"></span>Mia <span>· Simple</span></figcaption></figure>
+          <figure class="slide" data-level="Standard" aria-hidden="true"><img src="samples/open-shop.webp" width="1200" height="900" loading="lazy" alt="Illustration: OPEN in cream letters glowing on a dark wall"><figcaption><span class="dot-level standard"></span>Open <span>· Standard</span></figcaption></figure>
+          <figure class="slide" data-level="Pro" aria-hidden="true"><img src="samples/mr-mrs.webp" width="1200" height="900" loading="lazy" alt="Illustration: Mr and Mrs in thin gold script, cut flat"><figcaption><span class="dot-level pro"></span>Mr &amp; Mrs <span>· Pro</span></figcaption></figure>
+          <figure class="slide" data-level="Simple" aria-hidden="true"><img src="samples/studio-07.webp" width="1200" height="900" loading="lazy" alt="Illustration: STUDIO 07 in mint 3D letters"><figcaption><span class="dot-level simple"></span>Studio 07 <span>· Simple</span></figcaption></figure>
+          <figure class="slide" data-level="Standard" aria-hidden="true"><img src="samples/after-dark.webp" width="1200" height="900" loading="lazy" alt="Illustration: AFTER DARK in lilac letters with a pink glow"><figcaption><span class="dot-level standard"></span>After Dark <span>· Standard</span></figcaption></figure>
+          <figure class="slide" data-level="Pro" aria-hidden="true"><img src="samples/workshop.webp" width="1200" height="900" loading="lazy" alt="Illustration: WORKSHOP in flat wood-tone letters"><figcaption><span class="dot-level pro"></span>Workshop <span>· Pro</span></figcaption></figure>
+        </div>
+        <p class="stage-chip">Illustrations</p>
+        <div class="stage-controls">
+          <div class="dots" role="group" aria-label="Choose a sample">
+            <button type="button" class="dot" aria-label="Show Mia" aria-current="true"></button>
+            <button type="button" class="dot" aria-label="Show Open"></button>
+            <button type="button" class="dot" aria-label="Show Mr and Mrs"></button>
+            <button type="button" class="dot" aria-label="Show Studio 07"></button>
+            <button type="button" class="dot" aria-label="Show After Dark"></button>
+            <button type="button" class="dot" aria-label="Show Workshop"></button>
+          </div>
+          <button type="button" class="pause" id="stage-pause" hidden><svg class="i icon-pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="i icon-play" aria-hidden="true"><use href="#i-play"/></svg><span class="visually-hidden">Pause the slideshow</span></button>
+        </div>
+      </div>
+    </div>
+
+    <ul class="wrap outcomes" aria-label="What you can make">
+      <li class="glass"><svg class="i" aria-hidden="true"><use href="#i-print"/></svg>3D letters</li>
+      <li class="glass"><svg class="i" aria-hidden="true"><use href="#i-light"/></svg>Light-up signs</li>
+      <li class="glass"><svg class="i" aria-hidden="true"><use href="#i-laser"/></svg>Laser-cut</li>
+    </ul>
+  </section>
+
+  <!-- 2. Samples by level -->
+  <section class="levels" id="samples" aria-labelledby="levels-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2 id="levels-title">One editor. Three levels.</h2>
+        <p class="intro">Start simple. Go deeper when you want.</p>
+      </div>
+      <div class="level-grid">
+        <div class="level reveal">
+          <div class="level-head"><span class="pill simple">Simple</span><p>Type, pick a look, done.</p></div>
+          <article class="sample glass">
+            <figure class="sample-art"><img loading="lazy" src="samples/mia-bedroom.webp" width="1200" height="900" alt="Illustration: the name Mia in pink script 3D letters"></figure>
+            <div class="sample-body">
+              <h3>Mia</h3><p>Name sign, solid letters</p>
+              <div class="sample-links">
+                <a class="cta cta-small open-sample" data-sample="mia-bedroom" href="https://mariogmazza.github.io/opensign3d/#project=eyJmb3JtYXQiOiJvcGVuc2lnbjNkIiwidmVyc2lvbiI6MSwidGFyZ2V0IjoicHJpbnRlciIsIndhbGwiOjIuNCwiYmFzZVQiOjMsImZhY2VUIjoyLCJ0b2xlcmFuY2UiOjAuMywibGVkSW50ZW5zaXR5IjowLjcsInRhcmdldFdpZHRoIjpudWxsLCJsZWRDb2xvciI6IiNmZmRmYWQiLCJzaGVldCI6eyJ3Ijo2MDAsImgiOjQwMCwiZ2FwIjo2fSwibGV0dGVyRWRpdHMiOltdLCJ0ZXh0IjoiTWlhIiwiZm9udCI6ImxpYjpQYWNpZmljby1SZWd1bGFyLnR0ZiIsImhlaWdodCI6MTIwLCJkZXB0aCI6MTIsInNwYWNpbmciOjAsImNvbG9ycyI6eyJzaGVsbCI6IiNkOTc4OGYiLCJiYXNlIjoiI2Q5Nzg4ZiIsImZhY2UiOiIjZmZkM2RlIn0sImxpZ2h0aW5nIjoibm9uZSJ9">Open in editor</a>
+                <a class="download" data-size="mia-bedroom" href="samples/mia-bedroom.os3d" download="mia-bedroom.os3d" aria-label="Download the Mia project file">Download (.os3d, ~0.5 KB)</a>
+              </div>
+            </div>
+          </article>
+          <article class="sample glass">
+            <figure class="sample-art"><img loading="lazy" src="samples/studio-07.webp" width="1200" height="900" alt="Illustration: STUDIO 07 in mint 3D letters"></figure>
+            <div class="sample-body">
+              <h3>Studio 07</h3><p>Door sign, solid letters</p>
+              <div class="sample-links">
+                <a class="cta cta-small open-sample" data-sample="studio-07" href="https://mariogmazza.github.io/opensign3d/#project=eyJmb3JtYXQiOiJvcGVuc2lnbjNkIiwidmVyc2lvbiI6MSwidGV4dCI6IlNUVURJTyAwNyIsImZvbnQiOiJkZWZhdWx0IiwidGFyZ2V0IjoicHJpbnRlciIsImhlaWdodCI6OTAsImRlcHRoIjoxNCwid2FsbCI6Mi40LCJiYXNlVCI6MywiZmFjZVQiOjIsInRvbGVyYW5jZSI6MC4zLCJzcGFjaW5nIjo3LCJsZWRJbnRlbnNpdHkiOjAuNzcsInRhcmdldFdpZHRoIjpudWxsLCJjb2xvcnMiOnsic2hlbGwiOiIjMTQ0ZjUxIiwiYmFzZSI6IiMxMTQzNDQiLCJmYWNlIjoiIzg5ZThjZCJ9LCJsZWRDb2xvciI6IiNmNTdhZjciLCJzaGVldCI6eyJ3Ijo2MDAsImgiOjQwMCwiZ2FwIjo4fSwibGV0dGVyRWRpdHMiOlt7InNjYWxlIjoxMDAsImR4IjowLCJkeSI6MCwic29saWQiOnRydWV9LHsic2NhbGUiOjEwMCwiZHgiOjAsImR5IjowLCJzb2xpZCI6dHJ1ZX0seyJzY2FsZSI6MTAwLCJkeCI6MCwiZHkiOjAsInNvbGlkIjp0cnVlfSx7InNjYWxlIjoxMDAsImR4IjowLCJkeSI6MCwic29saWQiOnRydWV9LHsic2NhbGUiOjEwMCwiZHgiOjAsImR5IjowLCJzb2xpZCI6dHJ1ZX0seyJzY2FsZSI6MTAwLCJkeCI6MCwiZHkiOjAsInNvbGlkIjp0cnVlfSx7InNjYWxlIjoxMDAsImR4IjowLCJkeSI6MCwic29saWQiOnRydWV9LHsic2NhbGUiOjEwMCwiZHgiOjAsImR5IjowLCJzb2xpZCI6dHJ1ZX1dLCJsaWdodGluZyI6Im5vbmUifQ">Open in editor</a>
+                <a class="download" data-size="studio-07" href="samples/studio-07.os3d" download="studio-07.os3d" aria-label="Download the Studio 07 project file">Download (.os3d, ~1.1 KB)</a>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="level reveal">
+          <div class="level-head"><span class="pill standard">Standard</span><p>Tune light, depth and colour.</p></div>
+          <article class="sample glass">
+            <figure class="sample-art"><img loading="lazy" src="samples/open-shop.webp" width="1200" height="900" alt="Illustration: OPEN in cream letters glowing on a dark wall"></figure>
+            <div class="sample-body">
+              <h3>Open</h3><p>Shop window, light-up letters</p>
+              <div class="sample-links">
+                <a class="cta cta-small open-sample" data-sample="open-shop" href="https://mariogmazza.github.io/opensign3d/#project=eyJmb3JtYXQiOiJvcGVuc2lnbjNkIiwidmVyc2lvbiI6MSwidGFyZ2V0IjoicHJpbnRlciIsIndhbGwiOjIuNCwiYmFzZVQiOjMsImZhY2VUIjoyLCJ0b2xlcmFuY2UiOjAuMywibGVkSW50ZW5zaXR5IjowLjcsInRhcmdldFdpZHRoIjpudWxsLCJsZWRDb2xvciI6IiNmZmRmYWQiLCJzaGVldCI6eyJ3Ijo2MDAsImgiOjQwMCwiZ2FwIjo2fSwibGV0dGVyRWRpdHMiOltdLCJ0ZXh0IjoiT1BFTiIsImZvbnQiOiJsaWI6QW50b24tUmVndWxhci50dGYiLCJoZWlnaHQiOjEyMCwiZGVwdGgiOjQ1LCJzcGFjaW5nIjo1LCJjb2xvcnMiOnsic2hlbGwiOiIjMjQyYjM2IiwiYmFzZSI6IiMyNDJiMzYiLCJmYWNlIjoiI2ZmZjBjZSJ9fQ">Open in editor</a>
+                <a class="download" data-size="open-shop" href="samples/open-shop.os3d" download="open-shop.os3d" aria-label="Download the Open project file">Download (.os3d, ~0.5 KB)</a>
+              </div>
+            </div>
+          </article>
+          <article class="sample glass">
+            <figure class="sample-art"><img loading="lazy" src="samples/after-dark.webp" width="1200" height="900" alt="Illustration: AFTER DARK in lilac letters with a pink glow"></figure>
+            <div class="sample-body">
+              <h3>After Dark</h3><p>Bar or bedroom, light-up letters</p>
+              <div class="sample-links">
+                <a class="cta cta-small open-sample" data-sample="after-dark" href="https://mariogmazza.github.io/opensign3d/#project=eyJmb3JtYXQiOiJvcGVuc2lnbjNkIiwidmVyc2lvbiI6MSwidGV4dCI6IkFGVEVSIERBUksiLCJmb250IjoiZGVmYXVsdCIsInRhcmdldCI6InByaW50ZXIiLCJoZWlnaHQiOjkyLCJkZXB0aCI6MzIsIndhbGwiOjIuNCwiYmFzZVQiOjMsImZhY2VUIjoyLCJ0b2xlcmFuY2UiOjAuMywic3BhY2luZyI6NywibGVkSW50ZW5zaXR5IjowLjc3LCJ0YXJnZXRXaWR0aCI6bnVsbCwiY29sb3JzIjp7InNoZWxsIjoiIzQzMzM3ZiIsImJhc2UiOiIjMWIxMjM2IiwiZmFjZSI6IiNlZGEyZmYifSwibGVkQ29sb3IiOiIjZjU3YWY3Iiwic2hlZXQiOnsidyI6NjAwLCJoIjo0MDAsImdhcCI6OH0sImxldHRlckVkaXRzIjpbeyJzY2FsZSI6MTAwLCJkeCI6MCwiZHkiOjAsInNvbGlkIjpmYWxzZX0seyJzY2FsZSI6MTAwLCJkeCI6MCwiZHkiOjAsInNvbGlkIjpmYWxzZX0seyJzY2FsZSI6MTAwLCJkeCI6MCwiZHkiOjAsInNvbGlkIjpmYWxzZX0seyJzY2FsZSI6MTAwLCJkeCI6MCwiZHkiOjAsInNvbGlkIjpmYWxzZX0seyJzY2FsZSI6MTAwLCJkeCI6MCwiZHkiOjAsInNvbGlkIjpmYWxzZX0seyJzY2FsZSI6MTAwLCJkeCI6MCwiZHkiOjAsInNvbGlkIjpmYWxzZX0seyJzY2FsZSI6MTAwLCJkeCI6MCwiZHkiOjAsInNvbGlkIjpmYWxzZX0seyJzY2FsZSI6MTAwLCJkeCI6MCwiZHkiOjAsInNvbGlkIjpmYWxzZX0seyJzY2FsZSI6MTAwLCJkeCI6MCwiZHkiOjAsInNvbGlkIjpmYWxzZX1dfQ">Open in editor</a>
+                <a class="download" data-size="after-dark" href="samples/after-dark.os3d" download="after-dark.os3d" aria-label="Download the After Dark project file">Download (.os3d, ~1.2 KB)</a>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="level reveal">
+          <div class="level-head"><span class="pill pro">Pro</span><p>Every setting, down to each letter.</p></div>
+          <article class="sample glass">
+            <figure class="sample-art"><img loading="lazy" src="samples/mr-mrs.webp" width="1200" height="900" alt="Illustration: Mr and Mrs in thin gold script, cut flat"></figure>
+            <div class="sample-body">
+              <h3>Mr &amp; Mrs</h3><p>Wedding table, laser-cut</p>
+              <div class="sample-links">
+                <a class="cta cta-small open-sample" data-sample="mr-mrs" href="https://mariogmazza.github.io/opensign3d/#project=eyJmb3JtYXQiOiJvcGVuc2lnbjNkIiwidmVyc2lvbiI6MSwidGFyZ2V0IjoibGFzZXIiLCJ3YWxsIjoyLjQsImJhc2VUIjozLCJmYWNlVCI6MiwidG9sZXJhbmNlIjowLjMsImxlZEludGVuc2l0eSI6MC43LCJ0YXJnZXRXaWR0aCI6bnVsbCwibGVkQ29sb3IiOiIjZmZkZmFkIiwic2hlZXQiOnsidyI6NjAwLCJoIjo0MDAsImdhcCI6Nn0sImxldHRlckVkaXRzIjpbXSwidGV4dCI6Ik1yICYgTXJzIiwiZm9udCI6ImxpYjpHcmVhdFZpYmVzLVJlZ3VsYXIudHRmIiwiaGVpZ2h0IjoxMjAsImRlcHRoIjo2LCJzcGFjaW5nIjoyLCJjb2xvcnMiOnsic2hlbGwiOiIjOGE2ZDJmIiwiYmFzZSI6IiM4YTZkMmYiLCJmYWNlIjoiI2Q3YjY2ZCJ9LCJsaWdodGluZyI6Im5vbmUifQ">Open in editor</a>
+                <a class="download" data-size="mr-mrs" href="samples/mr-mrs.os3d" download="mr-mrs.os3d" aria-label="Download the Mr and Mrs project file">Download (.os3d, ~0.5 KB)</a>
+              </div>
+            </div>
+          </article>
+          <article class="sample glass">
+            <figure class="sample-art"><img loading="lazy" src="samples/workshop.webp" width="1200" height="900" alt="Illustration: WORKSHOP in flat wood-tone letters"></figure>
+            <div class="sample-body">
+              <h3>Workshop</h3><p>Garage wall, laser-cut</p>
+              <div class="sample-links">
+                <a class="cta cta-small open-sample" data-sample="workshop" href="https://mariogmazza.github.io/opensign3d/#project=eyJmb3JtYXQiOiJvcGVuc2lnbjNkIiwidmVyc2lvbiI6MSwidGV4dCI6IldPUktTSE9QIiwiZm9udCI6ImRlZmF1bHQiLCJ0YXJnZXQiOiJsYXNlciIsImhlaWdodCI6NjgsImRlcHRoIjo4LCJ3YWxsIjoyLjQsImJhc2VUIjozLCJmYWNlVCI6MiwidG9sZXJhbmNlIjowLjMsInNwYWNpbmciOjUsImxlZEludGVuc2l0eSI6MC43NywidGFyZ2V0V2lkdGgiOm51bGwsImNvbG9ycyI6eyJzaGVsbCI6IiM4MDU1MWYiLCJiYXNlIjoiIzVjM2IxNyIsImZhY2UiOiIjZmZjMDZiIn0sImxlZENvbG9yIjoiI2Y1N2FmNyIsInNoZWV0Ijp7InciOjYwMCwiaCI6NDAwLCJnYXAiOjh9LCJsZXR0ZXJFZGl0cyI6W3sic2NhbGUiOjEwMCwiZHgiOjAsImR5IjowLCJzb2xpZCI6dHJ1ZX0seyJzY2FsZSI6MTAwLCJkeCI6MCwiZHkiOjAsInNvbGlkIjp0cnVlfSx7InNjYWxlIjoxMDAsImR4IjowLCJkeSI6MCwic29saWQiOnRydWV9LHsic2NhbGUiOjEwMCwiZHgiOjAsImR5IjowLCJzb2xpZCI6dHJ1ZX0seyJzY2FsZSI6MTAwLCJkeCI6MCwiZHkiOjAsInNvbGlkIjp0cnVlfSx7InNjYWxlIjoxMDAsImR4IjowLCJkeSI6MCwic29saWQiOnRydWV9LHsic2NhbGUiOjEwMCwiZHgiOjAsImR5IjowLCJzb2xpZCI6dHJ1ZX0seyJzY2FsZSI6MTAwLCJkeCI6MCwiZHkiOjAsInNvbGlkIjp0cnVlfV0sImxpZ2h0aW5nIjoibm9uZSJ9">Open in editor</a>
+                <a class="download" data-size="workshop" href="samples/workshop.os3d" download="workshop.os3d" aria-label="Download the Workshop project file">Download (.os3d, ~1.1 KB)</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <p class="fine-print center">Sample pictures are illustrations drawn from the real letter shapes, not photos of prints.</p>
+
+      <div class="made-with reveal" aria-labelledby="made-title">
+        <h3 id="made-title">Made with OpenSign3D</h3>
+        <!-- MADE-WITH PHOTO SLOTS: replace each .photo-slot with a real photo of a finished sign,
+             captioned honestly with what it is and who made it. No stock photos. -->
+        <ul class="photo-strip">
+          <li><div class="photo-slot glass" role="img" aria-label="Placeholder: a real photo of a finished sign goes here"><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg><span>Real photo coming soon</span></div></li>
+          <li><div class="photo-slot glass" role="img" aria-label="Placeholder: a real photo of a finished sign goes here"><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg><span>Real photo coming soon</span></div></li>
+          <li><div class="photo-slot glass" role="img" aria-label="Placeholder: a real photo of a finished sign goes here"><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg><span>Real photo coming soon</span></div></li>
+          <li><div class="photo-slot glass" role="img" aria-label="Placeholder: a real photo of a finished sign goes here"><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg><span>Real photo coming soon</span></div></li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <section class="showcase" id="samples" aria-labelledby="samples-title">
-    <div class="wrap samples-inner">
-      <p class="kicker">THE SAMPLE GALLERY</p>
-      <h2 id="samples-title">Three signs. Three ways to make them.</h2>
-      <p class="intro">Download an editable project, open it in OpenSign3D, and make it yours. These are digital examples, not photos of finished prints.</p>
-      <div class="samples">
-        <article class="sample">
-          <img loading="lazy" class="sample-art" src="samples/after-dark.webp" width="1060" height="940" alt="AFTER DARK front-lit lettering in the OpenSign3D preview">
-          <div class="sample-body"><p class="sample-type">FRONT-LIT CHANNEL LETTERS</p><h3>After Dark</h3><p>Separate walls, backs, and diffusers for a sign that lights from the front.</p><a class="download" href="samples/after-dark.os3d" download="after-dark.os3d" aria-label="Download editable After Dark project (.os3d)">Download editable project <span>.os3d</span></a></div>
-        </article>
-        <article class="sample">
-          <img loading="lazy" class="sample-art" src="samples/studio-07.webp" width="1060" height="940" alt="STUDIO 07 solid dimensional lettering in the OpenSign3D preview">
-          <div class="sample-body"><p class="sample-type">SOLID 3D LETTERING</p><h3>Studio 07</h3><p>A clean door or desk sign. Change the words, letter height, and depth.</p><a class="download" href="samples/studio-07.os3d" download="studio-07.os3d" aria-label="Download editable Studio 07 project (.os3d)">Download editable project <span>.os3d</span></a></div>
-        </article>
-        <article class="sample">
-          <figure class="sample-figure"><img loading="lazy" class="sample-art" src="samples/workshop.webp" width="1060" height="940" alt="The WORKSHOP letters arranged on a sheet for cutting in OpenSign3D"><figcaption>Nested cut layout</figcaption></figure>
-          <div class="sample-body"><p class="sample-type">FLAT LASER LETTERING</p><h3>Workshop</h3><p>The preview rearranges letters to save sheet space. Export the cut outlines as SVG or DXF.</p><a class="download" href="samples/workshop.os3d" download="workshop.os3d" aria-label="Download editable Workshop project (.os3d)">Download editable project <span>.os3d</span></a></div>
-        </article>
+  <!-- 3. The film -->
+  <section class="film" id="film" aria-labelledby="film-title">
+    <div class="aurora aurora-soft" aria-hidden="true"><span class="orb orb-b"></span><span class="orb orb-d"></span></div>
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2 id="film-title">See it in 28 seconds.</h2>
       </div>
-      <p class="sample-note">To use a sample: download it first, then choose <strong>Open a saved project</strong> in the editor. Check your material and machine settings before fabrication.</p>
+      <div class="video-shell glass reveal">
+        <div class="video-frame">
+          <video id="demo" controls playsinline preload="metadata" poster="media/walkthrough-poster.webp" aria-label="OpenSign3D film, 28 seconds">
+            <source src="media/walkthrough.mp4" type="video/mp4">
+            <track kind="captions" label="English" srclang="en" src="media/walkthrough.vtt">
+            Your browser cannot play the embedded video.
+          </video>
+          <button class="play-overlay" type="button" id="play-overlay" hidden><span class="play-disc"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg></span><span class="visually-hidden">Play the 28-second film</span></button>
+          <span class="duration-badge" id="duration-badge">0:28</span>
+        </div>
+        <p class="video-fallback" id="video-fallback" hidden>The video could not load here. Try <a id="video-open" href="media/walkthrough.mp4">opening it directly</a>.</p>
+      </div>
+      <div class="chapters reveal" role="group" aria-label="Jump to a step in the film">
+        <button class="chapter" type="button" data-chapter="0" data-time="0"><span class="n">1</span>Words</button>
+        <button class="chapter" type="button" data-chapter="1" data-time="8"><span class="n">2</span>Look</button>
+        <button class="chapter" type="button" data-chapter="2" data-time="14"><span class="n">3</span>Size</button>
+        <button class="chapter" type="button" data-chapter="3" data-time="20"><span class="n">4</span>Make</button>
+      </div>
+      <p class="fine-print center">Exports 3MF for 3D printers, SVG and DXF for lasers.</p>
     </div>
   </section>
 
-  <section class="finish wrap" aria-labelledby="finish-title">
-    <div><p class="kicker">YOUR TURN</p><h2 id="finish-title">What should your sign say?</h2><p class="intro">Start in Simple mode. Switch to Standard or Pro when you want more control.</p></div>
-    <a class="button" href="https://mariogmazza.github.io/opensign3d/">Open the sign editor</a>
+  <!-- 4. FAQ -->
+  <section class="faq" id="faq" aria-labelledby="faq-title">
+    <div class="wrap faq-inner">
+      <h2 id="faq-title" class="reveal">Questions.</h2>
+      <div class="faq-list">
+        <details class="glass reveal"><summary>Do I need my own printer?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>No. Send your file to a local 3D print shop, laser service or makerspace and they can make it for you.</p></details>
+        <details class="glass reveal"><summary>How big can a sign be?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Letters from about 2 cm to 1 metre tall. Bigger signs are split into pieces that fit your machine.</p></details>
+        <details class="glass reveal"><summary>How do the light-up letters work?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Hollow letters, a see-through front and an LED strip inside, with a small hole left for the wire.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Closing -->
+  <section class="finish" aria-labelledby="finish-title">
+    <div class="aurora" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-c"></span><span class="orb orb-d"></span></div>
+    <div class="wrap">
+      <div class="finish-card glass reveal">
+        <h2 id="finish-title">What should your sign say?</h2>
+        <form class="sign-form" id="sign-form" action="https://mariogmazza.github.io/opensign3d/" method="get">
+          <label class="visually-hidden" for="sign-words">Your words, up to 24 characters</label>
+          <input id="sign-words" name="text" type="text" maxlength="24" autocomplete="off" enterkeyhint="go" placeholder="Type your words" aria-describedby="sign-hint">
+          <button class="cta" type="submit">See it as a sign</button>
+        </form>
+        <p class="form-hint" id="sign-hint">Up to 24 characters. The editor opens with your words in place.</p>
+        <a class="text-link" href="https://mariogmazza.github.io/opensign3d/">Open the editor<svg class="i" aria-hidden="true"><use href="#i-chevron"/></svg></a>
+      </div>
+    </div>
   </section>
 </main>
-<footer class="footer wrap"><span>OpenSign3D</span><a href="https://github.com/mariogmazza/opensign3d">Source on GitHub</a><a href="#top">Back to top</a></footer>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <a class="brand" href="#top" aria-label="OpenSign3D, back to top"><svg class="brand-mark" aria-hidden="true"><use href="#brand-mark"/></svg><span class="brand-name">OpenSign3D</span></a>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="https://mariogmazza.github.io/opensign3d/">Editor</a>
+      <a href="#samples">Samples</a>
+      <a href="#film">Film</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="bottom-bar"><a class="cta" href="https://mariogmazza.github.io/opensign3d/">Start designing</a></div>
 </body>
 </html>
