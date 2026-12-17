@@ -12,7 +12,7 @@
   --ease:cubic-bezier(.22,.61,.36,1);
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:72px}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:61px}
 body{margin:0;background:var(--night);color:var(--ink);font:400 18px/1.6 var(--font);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden}
 img,video,svg{display:block;max-width:100%}
 img,video{height:auto}
@@ -44,7 +44,7 @@ h2{font-size:clamp(36px,5.6vw,60px)}
 .day .fine-print{color:var(--day-soft)}
 
 /* Header */
-.site-header{position:sticky;top:0;z-index:50;background:rgba(11,12,16,.72);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+.site-header{position:sticky;top:0;z-index:50;background:rgba(11,12,16,.84);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
 .header-inner{display:flex;align-items:center;gap:20px;min-height:60px}
 .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:17px;letter-spacing:-.01em;min-height:44px}
 .brand-mark{flex:none;width:28px;height:30px;fill:currentColor;color:var(--ink)}
