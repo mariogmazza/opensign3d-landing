@@ -17,10 +17,10 @@ node scripts/sample-links.mjs
 
 Search `index.html` for `SLOT` to find each one. Only real photos and real words from real people go in them.
 
-- Hero photo slot: a real photo of one finished sign on a wall.
-- Proof strip slot (under the hero button): one line of real proof, such as a real count or a real quote.
+- Proof strip slot (under the hero buttons): one line of real proof, such as a real count or a real quote.
 - Four "Made with OpenSign3D" photo slots.
-- Three testimonial slots and one photo of a person holding or installing a sign.
-- `media/finished-sign.jpg` is the sharing image (og:image). For now it is a share card made from the editor screenshot, not a photo. Replace it with a real photo at 1200 x 630.
+- `media/share-card.jpg` is the sharing image (og:image): a designed card made from the sample illustrations. Replace it with a real photo at 1200 x 630 when one exists.
 
-The new sample previews `samples/open-shop.svg`, `samples/mia-bedroom.svg` and `samples/mr-mrs.svg` are digital illustrations drawn from the real font outlines and are captioned that way.
+## Sample pictures
+
+`samples/*.webp` are illustrations drawn from the real letter outlines of each sample's font and colours, not photos of prints, and the page says so. The page has no prices and does not describe the product as free or open source.

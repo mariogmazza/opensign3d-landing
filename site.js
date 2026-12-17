@@ -49,6 +49,39 @@ if(form){
   });
 }
 
+// Hero slideshow: a slow crossfade through the samples. Pauses on hover, on focus, when off screen
+// or the tab is hidden, and never runs by itself when reduced motion is asked for (WCAG 2.2.2).
+const stage=document.querySelector('#stage');
+if(stage){
+  const slides=[...stage.querySelectorAll('.slide')];
+  const dots=[...stage.querySelectorAll('.dot')];
+  const pauseBtn=stage.querySelector('#stage-pause');
+  const pauseLabel=pauseBtn&&pauseBtn.querySelector('.visually-hidden');
+  let current=0,timer=null,userPaused=reduceMotion(),hovered=false,visible=true;
+  const show=i=>{
+    current=(i+slides.length)%slides.length;
+    slides.forEach((s,j)=>{s.classList.toggle('is-active',j===current);if(j===current)s.removeAttribute('aria-hidden');else s.setAttribute('aria-hidden','true');});
+    dots.forEach((d,j)=>{if(j===current)d.setAttribute('aria-current','true');else d.removeAttribute('aria-current');});
+    const img=slides[current].querySelector('img');if(img)img.loading='eager';
+  };
+  const stop=()=>{clearInterval(timer);timer=null;};
+  const sync=()=>{
+    const run=!userPaused&&!hovered&&visible&&!document.hidden;
+    if(run&&!timer)timer=setInterval(()=>show(current+1),4200);
+    if(!run)stop();
+    if(pauseBtn){pauseBtn.classList.toggle('is-paused',userPaused);pauseLabel.textContent=userPaused?'Play the slideshow':'Pause the slideshow';}
+  };
+  dots.forEach((d,i)=>d.addEventListener('click',()=>{show(i);stop();sync();}));
+  if(pauseBtn){pauseBtn.hidden=false;pauseBtn.addEventListener('click',()=>{userPaused=!userPaused;sync();});}
+  stage.addEventListener('mouseenter',()=>{hovered=true;sync();});
+  stage.addEventListener('mouseleave',()=>{hovered=false;sync();});
+  stage.addEventListener('focusin',e=>{if(e.target!==pauseBtn){hovered=true;sync();}});
+  stage.addEventListener('focusout',()=>{hovered=false;sync();});
+  document.addEventListener('visibilitychange',sync);
+  if('IntersectionObserver' in window)new IntersectionObserver(([en])=>{visible=en.isIntersecting;sync();}).observe(stage);
+  show(0);sync();
+}
+
 // Gentle fade-in as sections come into view, only when motion is allowed.
 const reveals=document.querySelectorAll('.reveal');
 if(!reduceMotion()&&'IntersectionObserver' in window){
