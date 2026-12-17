@@ -30,9 +30,12 @@ if(video){
 
   // A large play button over the poster. Without JavaScript the normal controls still work.
   if(overlay){
+    // Hide the browser's own controls behind the big button until the video starts.
     overlay.hidden=false;
-    overlay.addEventListener('click',()=>{video.play().catch(()=>{});video.focus();});
-    video.addEventListener('play',()=>{overlay.hidden=true;});
+    video.controls=false;
+    const showControls=()=>{overlay.hidden=true;video.controls=true;};
+    overlay.addEventListener('click',()=>{showControls();video.play().catch(()=>{});video.focus();});
+    video.addEventListener('play',showControls);
   }
 }
 

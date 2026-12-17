@@ -134,7 +134,7 @@ h2{font-size:clamp(36px,5.6vw,60px)}
 .sample{display:flex;flex-direction:column;border-radius:var(--radius);overflow:hidden;background:var(--card);border:1px solid var(--line);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
 .sample:hover{transform:translateY(-4px);box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
 .sample-art{margin:0;position:relative;background:#eef0f3}
-.sample-art img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.sample-art img{width:100%;aspect-ratio:12/7;object-fit:cover}
 .sample-art figcaption{position:absolute;left:12px;bottom:12px;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.62);color:#fff;font-size:13px;font-weight:500;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);max-width:calc(100% - 24px)}
 .sample-body{display:flex;flex-direction:column;gap:12px;padding:24px 24px 26px;flex:1}
 .for{font-size:14px;font-weight:600;letter-spacing:.02em;color:var(--amber)}
@@ -156,7 +156,7 @@ h2{font-size:clamp(36px,5.6vw,60px)}
 .quote-mark{width:26px;height:26px;color:#a65a00;margin-bottom:8px}
 .testimonial-slot p{font-size:16px;line-height:1.5;color:var(--day-soft)}
 .testimonial-slot strong{display:block;color:var(--day-ink);font-size:17px;margin-bottom:4px}
-.photo-slot.person{margin-top:22px;aspect-ratio:21/8}
+.photo-slot.person{margin-top:22px;aspect-ratio:3/1}
 
 /* FAQ */
 .proof{padding-bottom:clamp(40px,5vw,64px)}
