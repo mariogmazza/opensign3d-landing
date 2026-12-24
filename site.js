@@ -6,16 +6,7 @@ buttons.forEach((b,i)=>b.addEventListener('click',()=>{
   if(!Number.isFinite(time))return;
   // Setting currentTime before metadata records the default start position,
   // keeping playback initiated by the user's action on mobile Safari.
-  video.currentTime=time;
-  choose(i);
-  video.play().catch(()=>{});
-  if (matchMedia('(max-width: 780px)').matches) {
-    const bounds=video.getBoundingClientRect();
-    if (bounds.top < 0 || bounds.bottom > window.innerHeight) {
-      const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
-      video.scrollIntoView({block:'center',behavior:reducedMotion?'auto':'smooth'});
-    }
-  }
+  video.currentTime=time;choose(i);video.play().catch(()=>{});
 }));
 video.addEventListener('timeupdate',()=>{
   let i=0;

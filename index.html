@@ -12,13 +12,13 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top wrap" id="top">
+<header class="top wrap">
   <a class="brand" href="#top"><img src="media/mark.svg" width="38" height="38" alt=""><span>OpenSign<span class="brand-accent">3D</span><small>SIGN DESIGN STUDIO</small></span></a>
   <nav aria-label="Main navigation"><a href="#watch">How it works</a><a href="#samples">Sample signs</a></nav>
-  <a class="button button-small" href="https://mariogmazza.github.io/opensign3d/">Open editor</a>
+  <a class="button button-small" href="https://mariogmazza.github.io/opensign3d/">Open the editor</a>
 </header>
 <main id="main">
-  <section class="hero wrap" aria-labelledby="hero-title">
+  <section class="hero wrap" id="top" aria-labelledby="hero-title">
     <div class="hero-copy">
       <p class="kicker">BROWSER-BASED SIGN DESIGN</p>
       <h1 id="hero-title">Make the sign<br>you imagined<span>.</span></h1>
@@ -49,10 +49,9 @@
           <track kind="captions" label="English" srclang="en" src="media/walkthrough.vtt">
           Your browser cannot play the embedded video.
         </video>
-        <p class="phone-demo-note">Use fullscreen to see the editor controls up close.</p>
         <p class="video-fallback" id="video-fallback" hidden>The embedded player could not load. Try <a id="video-open" href="media/walkthrough.mp4">opening the video directly</a>.</p>
       </div>
-      <div class="demo-steps" role="group" aria-label="Video chapters">
+      <div class="demo-steps" aria-label="Video steps">
         <button class="chapter" type="button" data-chapter="0" data-time="0"><span class="n">01</span><span><strong>Start with words</strong><small>Choose a sign and type the text.</small></span></button>
         <button class="chapter" type="button" data-chapter="1" data-time="8"><span class="n">02</span><span><strong>Pick the look</strong><small>Set the style and see it take shape.</small></span></button>
         <button class="chapter" type="button" data-chapter="2" data-time="14"><span class="n">03</span><span><strong>Set the size</strong><small>Check dimensions before you export.</small></span></button>
@@ -76,8 +75,8 @@
           <div class="sample-body"><p class="sample-type">SOLID 3D LETTERING</p><h3>Studio 07</h3><p>A clean door or desk sign. Change the words, letter height, and depth.</p><a class="download" href="samples/studio-07.os3d" download="studio-07.os3d" aria-label="Download editable Studio 07 project (.os3d)">Download editable project <span>.os3d</span></a></div>
         </article>
         <article class="sample">
-          <figure class="sample-figure"><img loading="lazy" class="sample-art" src="samples/workshop.webp" width="1060" height="940" alt="The WORKSHOP letters arranged on a sheet for cutting in OpenSign3D"><figcaption>Nested cut layout</figcaption></figure>
-          <div class="sample-body"><p class="sample-type">FLAT LASER LETTERING</p><h3>Workshop</h3><p>The preview rearranges letters to save sheet space. Export the cut outlines as SVG or DXF.</p><a class="download" href="samples/workshop.os3d" download="workshop.os3d" aria-label="Download editable Workshop project (.os3d)">Download editable project <span>.os3d</span></a></div>
+          <img loading="lazy" class="sample-art" src="samples/workshop.webp" width="1060" height="940" alt="The WORKSHOP letters arranged on a sheet for cutting in OpenSign3D">
+          <div class="sample-body"><p class="sample-type">FLAT LASER LETTERING</p><h3>Workshop</h3><p>Flat outlines for laser cutting, ready to export as SVG or DXF.</p><a class="download" href="samples/workshop.os3d" download="workshop.os3d" aria-label="Download editable Workshop project (.os3d)">Download editable project <span>.os3d</span></a></div>
         </article>
       </div>
       <p class="sample-note">To use a sample: download it first, then choose <strong>Open a saved project</strong> in the editor. Check your material and machine settings before fabrication.</p>
@@ -86,7 +85,7 @@
 
   <section class="finish wrap" aria-labelledby="finish-title">
     <div><p class="kicker">YOUR TURN</p><h2 id="finish-title">What should your sign say?</h2><p class="intro">Start in Simple mode. Switch to Standard or Pro when you want more control.</p></div>
-    <a class="button" href="https://mariogmazza.github.io/opensign3d/">Open the sign editor</a>
+    <a class="button" href="https://mariogmazza.github.io/opensign3d/">Open OpenSign3D</a>
   </section>
 </main>
 <footer class="footer wrap"><span>OpenSign3D</span><a href="https://github.com/mariogmazza/opensign3d">Source on GitHub</a><a href="#top">Back to top</a></footer>
